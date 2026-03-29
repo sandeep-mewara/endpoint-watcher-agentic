@@ -1,0 +1,24 @@
+{
+  "LearnByInsight": {
+    "endpoint_name": "LearnByInsight",
+    "url": "https://learnbyinsight.com",
+    "status": "closed",
+    "failure_count": 1,
+    "first_failure_at": "2026-03-29T14:55:59Z",
+    "last_failure_at": "2026-03-29T14:55:59Z",
+    "recovered_at": "2026-03-29T15:05:09Z",
+    "jira_key": null,
+    "jira_url": null
+  },
+  "Simulated Failing Service": {
+    "endpoint_name": "Simulated Failing Service",
+    "url": "https://httpbin.org/status/503",
+    "status": "open",
+    "failure_count": 5,
+    "first_failure_at": "2026-03-29T14:56:00Z",
+    "last_failure_at": "2026-03-29T15:39:58Z",
+    "recovered_at": null,
+    "jira_key": "#DRY",
+    "jira_url": "https://github.com/owner/repo/issues/0"
+  }
+}

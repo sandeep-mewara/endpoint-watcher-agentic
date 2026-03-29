@@ -1,0 +1,21 @@
+# Endpoint Watch Agent (EWA) — Python dependencies
+# Install with: pip install -r requirements.txt
+
+# HTTP client for endpoint health checks
+requests>=2.31.0
+
+# YAML config file parsing
+PyYAML>=6.0.1
+
+# Load .env files for local development
+python-dotenv>=1.0.0
+
+# MCP (Model Context Protocol) Python SDK
+# Used to call GitHub, Slack, and Jira MCP servers over stdio
+# Docs: https://github.com/modelcontextprotocol/python-sdk
+mcp>=1.0.0
+
+# Atlassian MCP server — used when ISSUE_TRACKER=jira
+# Provides the mcp-atlassian stdio server (python -m mcp_atlassian)
+# Docs: https://github.com/sooperset/mcp-atlassian
+mcp-atlassian>=1.0.0

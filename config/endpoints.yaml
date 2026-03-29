@@ -1,0 +1,71 @@
+# ============================================================================
+# config/endpoints.yaml
+# ============================================================================
+# Define which endpoints to monitor and what health thresholds to apply.
+#
+# Global settings apply to all endpoints unless overridden at the endpoint level.
+# Use ${VAR_NAME} syntax to inject secrets from environment variables.
+# ============================================================================
+
+settings:
+  # How often (seconds) to run a full check cycle (can be overridden per endpoint)
+  check_interval_seconds: 60
+
+  # How many consecutive failures before escalating to GitHub Issues + Slack
+  default_failure_threshold: 3
+
+  # Default HTTP request timeout in seconds
+  default_timeout_seconds: 10
+
+endpoints:
+
+  # --------------------------------------------------------------------------
+  # Primary monitored endpoint
+  # --------------------------------------------------------------------------
+  - name: "LearnByInsight"
+    url: "https://learnbyinsight.com"
+    method: GET
+    timeout_seconds: 10
+    expected_status_codes: [200, 406]   # 406 observed: server rejects requests without Accept header
+    check_interval_seconds: 60
+    failure_threshold: 3
+
+  # --------------------------------------------------------------------------
+  # Example 2: A simulated failing endpoint (503 Service Unavailable)
+  # Set failure_threshold: 1 so escalation triggers on the first failure.
+  # --------------------------------------------------------------------------
+  - name: "Simulated Failing Service"
+    url: "https://httpbin.org/status/503"
+    method: GET
+    timeout_seconds: 5
+    expected_status_codes: [200]
+    check_interval_seconds: 30
+    failure_threshold: 1
+
+  # --------------------------------------------------------------------------
+  # Example 3: JSON API endpoint with a custom header
+  # The Authorization header value is read from the DEMO_API_KEY env variable.
+  # --------------------------------------------------------------------------
+  - name: "Internal API (demo)"
+    url: "https://httpbin.org/get"
+    method: GET
+    timeout_seconds: 8
+    expected_status_codes: [200]
+    check_interval_seconds: 120
+    failure_threshold: 2
+    headers:
+      X-Demo-Key: "${DEMO_API_KEY}"
+      Accept: "application/json"
+
+  # --------------------------------------------------------------------------
+  # Example 4: POST endpoint (uncomment to test)
+  # --------------------------------------------------------------------------
+  # - name: "Webhook Receiver"
+  #   url: "https://httpbin.org/post"
+  #   method: POST
+  #   timeout_seconds: 10
+  #   expected_status_codes: [200]
+  #   failure_threshold: 3
+  #   body: '{"ping": true}'
+  #   headers:
+  #     Content-Type: "application/json"
